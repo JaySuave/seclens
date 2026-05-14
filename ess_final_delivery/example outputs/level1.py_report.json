@@ -1,0 +1,40 @@
+[
+  {
+    "file": "level1.py",
+    "line": 7,
+    "severity": "LOW",
+    "cwe": "CWE-798",
+    "cia": [
+      "Confidentiality",
+      "Integrity"
+    ],
+    "explanation": "Hardcoded passwords pose a significant security risk as they can be easily extracted from the source code, especially if the code is shared or stored in a version control system. In this specific context, the password 'correcthorsebatterystaple' is visible in the code, making it vulnerable to unauthorized access if an attacker gains access to the source code. This can lead to potential data breaches and unauthorized manipulation of the database.",
+    "suggested_fix": "import os\npassword = os.getenv('DB_PASSWORD')",
+    "raw_tool": "Bandit"
+  },
+  {
+    "file": "level1.py",
+    "line": 12,
+    "severity": "HIGH",
+    "cwe": "CWE-327",
+    "cia": [
+      "Confidentiality",
+      "Integrity"
+    ],
+    "explanation": "Using MD5 for hashing is considered insecure due to its vulnerability to collision attacks, where two different inputs can produce the same hash output. In this specific context, if the hash is used for security purposes such as password storage or data integrity verification, an attacker could exploit this weakness to forge data or compromise user credentials. Therefore, it is crucial to use a more secure hashing algorithm like SHA-256.",
+    "suggested_fix": "m = hashlib.sha256()",
+    "raw_tool": "Bandit"
+  },
+  {
+    "file": "level1.py",
+    "line": 19,
+    "severity": "LOW",
+    "cwe": "CWE-391",
+    "cia": [
+      "Integrity"
+    ],
+    "explanation": "Using a bare 'except' clause without specifying an exception type can lead to the suppression of unexpected errors, making debugging difficult and potentially allowing the program to continue in an unstable state. In this specific context, if 'get_hash(token)' raises an exception, the error will be ignored, which could mask issues such as invalid tokens or other runtime errors that should be addressed. This can lead to security vulnerabilities if the application behaves unexpectedly due to unhandled exceptions.",
+    "suggested_fix": "try:\n    print(get_hash(token))\nexcept Exception as e:\n    print(f'Error occurred: {e}')",
+    "raw_tool": "Bandit"
+  }
+]

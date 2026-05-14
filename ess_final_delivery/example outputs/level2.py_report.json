@@ -1,0 +1,70 @@
+[
+  {
+    "file": "level2.py",
+    "line": 2,
+    "severity": "LOW",
+    "cwe": "CWE-78",
+    "cia": [
+      "Confidentiality",
+      "Integrity",
+      "Availability"
+    ],
+    "explanation": "The use of the subprocess module can lead to command injection vulnerabilities if user input is not properly sanitized. In this specific context, if any command or arguments passed to subprocess are derived from user input, an attacker could potentially execute arbitrary commands on the host system. This risk is heightened if the subprocess calls are made without strict validation or escaping of the input, allowing for exploitation.",
+    "suggested_fix": "subprocess.run(['command', 'arg1', 'arg2'], check=True)",
+    "raw_tool": "Bandit"
+  },
+  {
+    "file": "level2.py",
+    "line": 8,
+    "severity": "HIGH",
+    "cwe": "CWE-78",
+    "cia": [
+      "Confidentiality",
+      "Integrity",
+      "Availability"
+    ],
+    "explanation": "Using subprocess.call with shell=True allows for shell injection vulnerabilities. If the 'hostname' variable is derived from user input, an attacker could manipulate it to execute arbitrary commands. For example, if an attacker inputs 'example.com; rm -rf /', the command executed would be 'ping -c 1 example.com; rm -rf /', leading to potential system compromise.",
+    "suggested_fix": "subprocess.call(['ping', '-c', '1', hostname])",
+    "raw_tool": "Bandit"
+  },
+  {
+    "file": "level2.py",
+    "line": 11,
+    "severity": "LOW",
+    "cwe": "CWE-570",
+    "cia": [
+      "Confidentiality",
+      "Integrity"
+    ],
+    "explanation": "Using assert statements for input validation is a security risk because asserts can be disabled globally with the -O (optimize) flag when running Python code. In this specific context, if the code is executed in an optimized mode, the assertion checking if user_id is greater than 0 will not be performed, potentially allowing invalid user IDs to be processed, which could lead to unexpected behavior or security vulnerabilities such as SQL injection or unauthorized access.",
+    "suggested_fix": "if user_id <= 0:\n    raise ValueError('user_id must be greater than 0')",
+    "raw_tool": "Bandit"
+  },
+  {
+    "file": "level2.py",
+    "line": 14,
+    "severity": "MEDIUM",
+    "cwe": "CWE-89",
+    "cia": [
+      "Confidentiality",
+      "Integrity",
+      "Availability"
+    ],
+    "explanation": "In this specific context, the code constructs an SQL query by directly concatenating the user_id variable into the query string. This practice exposes the application to SQL injection attacks, where an attacker could manipulate the user_id input to execute arbitrary SQL commands. For example, if user_id is set to '1; DROP TABLE users;', the resulting query would be executed, potentially leading to data loss or corruption.",
+    "suggested_fix": "query = \"SELECT * FROM users WHERE id = %s\"; cursor.execute(query, (user_id,))",
+    "raw_tool": "Bandit"
+  },
+  {
+    "file": "level2.py",
+    "line": 19,
+    "severity": "MEDIUM",
+    "cwe": "CWE-377",
+    "cia": [
+      "Confidentiality",
+      "Integrity"
+    ],
+    "explanation": "The use of tempfile.mktemp() is insecure because it creates a temporary filename without actually creating the file. This can lead to a race condition where an attacker could create a file with the same name before the application creates it, potentially allowing them to manipulate the contents of the file or gain unauthorized access to sensitive data. In this specific context, if the debug data contains sensitive information, it could be exposed to unauthorized users.",
+    "suggested_fix": "tmp = tempfile.NamedTemporaryFile(delete=False).name",
+    "raw_tool": "Bandit"
+  }
+]
